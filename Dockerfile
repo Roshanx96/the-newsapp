@@ -16,7 +16,7 @@ FROM nginx:stable-alpine
 # Add metadata
 LABEL maintainer="dev-DevOps Team"
 LABEL app="React Application with Nginx"
-LABEL environment="developement"
+LABEL environment="development"
 LABEL app.version="1.0.0"
 
 # Environment details
@@ -26,10 +26,10 @@ LABEL app.framework="React"
 LABEL app.server="Nginx"
 
 # Ownership information
-LABEL team="DevOps"
+LABEL team="PS_DevOps"
 LABEL owner="Frontend Team"
 LABEL department="Engineering"
 
 COPY --from=build /app/build /usr/share/nginx/html
-EXPOSE 5000
+EXPOSE 8000
 CMD ["nginx", "-g", "daemon off;"]
