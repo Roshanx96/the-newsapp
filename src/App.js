@@ -1,10 +1,33 @@
+// CSS imports
 import './App.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
-import React, { useState } from 'react'
+// React imports
+import React, { useState, useEffect } from 'react';
+
+// Components
 import NavBar from './components/NavBar';
 import News from './components/News';
-import {BrowserRouter as Router, Switch, Route} from "react-router-dom";
-import LoadingBar from 'react-top-loading-bar'
+import Footer from './components/Footer';
+import About from './components/About';
+
+// Routing
+import {
+  BrowserRouter as Router,
+  Switch,
+  Route,
+  Redirect
+} from "react-router-dom";
+
+// Loading bar
+import LoadingBar from 'react-top-loading-bar';
+
+// Application configuration
+const API_KEY = process.env.REACT_APP_NEWS_API;
+const PAGE_SIZE = 20;
+const COUNTRY = 'in';
+const DEFAULT_CATEGORY = 'general';
+const APP_NAME = 'DevOps News Application';
 
 const App = ()=> {
   const pageSize = 5;
