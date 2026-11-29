@@ -13,6 +13,13 @@ services:
       MYSQL_PORT: 3306
       MYSQL_CHARACTER_SET_SERVER: utf8mb4
       MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+      # Timezone configuration
+      TZ: "Asia/Kolkata"
+
+      # Connection settings (custom variables)
+      MYSQL_MAX_CONNECTIONS: "200"
+      MYSQL_WAIT_TIMEOUT: "600"
+      MYSQL_INTERACTIVE_TIMEOUT: "600"
     volumes:
       - ./mysql-data:/var/lib/mysql
       - ./message.sql:/docker-entrypoint-initdb.d/message.sql  
