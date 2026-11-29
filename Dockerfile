@@ -35,34 +35,24 @@ RUN npm run build
 # ==========================================
 FROM nginx:stable-alpine AS runtime
 
-# Application metadata
-LABEL maintainer="DevOps Team" \
-      application="React Application" \
-      version="1.0.0" \
-      environment="production" \
-      description="React application served using Nginx"
+# Add metadata
+LABEL maintainer="dev-DevOps Team"
+LABEL app="React Application with Nginx"
+LABEL environment="development"
+LABEL app.version="1.0.0"
 
-# Build-time argument for image metadata
-ARG APP_VERSION=1.0.0
-LABEL app.version=${APP_VERSION}
+# Environment details
+LABEL environment="development"
+LABEL app.type="frontend"
+LABEL app.framework="React"
+LABEL app.server="Nginx"
 
-# Remove default Nginx website
-RUN rm -rf /usr/share/nginx/html/*
+# Ownership information
+LABEL team="PS_DevOps"
+LABEL owner="Frontend Team"
+LABEL department="Engineering"
 
-# Copy React build output
 COPY --from=build /app/build /usr/share/nginx/html
-
-# Nginx configuration
-# Add your custom nginx.conf if required:
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose application port
-EXPOSE 80
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
-
-# Start Nginx in foreground
+EXPOSE 8000
 CMD ["nginx", "-g", "daemon off;"]
 
